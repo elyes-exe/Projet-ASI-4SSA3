@@ -9,4 +9,6 @@ public interface IAgenceService {
     void deleteAgence(Long id);
     Agence getAgence(Long id);
     List<Agence> getAllAgences();
+    List<Agence> rechercherParVille(String ville);
+    List<Agence> rechercherNomSeTerminantPar(String suffixe);
 }

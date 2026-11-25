@@ -5,6 +5,7 @@ import org.springframework.stereotype.Service;
 import tn.esprit.elyes_chaouch_4ssa3.reposetiries.MaintenanceReopsotory;
 import tn.esprit.elyes_chaouch_4ssa3.entities.Maintenance;
 import tn.esprit.elyes_chaouch_4ssa3.services.interfaces.IMaintenanceService;
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -35,5 +36,10 @@ public class MaintenanceServiceImpl implements IMaintenanceService {
     @Override
     public List<Maintenance> getAllMaintenances() {
         return maintenanceRepository.findAll();
+    }
+
+    @Override
+    public List<Maintenance> rechercherFinEntre(LocalDate dateDebut, LocalDate dateFin) {
+        return maintenanceRepository.findByDateFinBetween(dateDebut, dateFin);
     }
 }

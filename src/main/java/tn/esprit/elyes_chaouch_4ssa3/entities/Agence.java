@@ -1,5 +1,6 @@
 package tn.esprit.elyes_chaouch_4ssa3.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
@@ -13,9 +14,11 @@ import java.util.Set;
 @ToString
 @NoArgsConstructor
 public class Agence {
+    @JsonIgnore
     @OneToMany(mappedBy = "agence")
     private Set<Vehicule> vehicules;
 
+    @JsonIgnore
     @OneToMany(mappedBy = "agence")
     private Set<Employe> employes;
     @Id

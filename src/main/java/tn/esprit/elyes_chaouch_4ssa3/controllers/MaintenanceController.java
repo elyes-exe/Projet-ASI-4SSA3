@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.elyes_chaouch_4ssa3.entities.Maintenance;
 import tn.esprit.elyes_chaouch_4ssa3.services.interfaces.IMaintenanceService;
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -35,5 +36,11 @@ public class MaintenanceController {
     @GetMapping("/getAll")
     public List<Maintenance> getAllMaintenances() {
         return maintenanceService.getAllMaintenances();
+    }
+
+    @GetMapping("/recherche/fin-entre")
+    public List<Maintenance> rechercherFinEntre(@RequestParam("dateDebut") LocalDate dateDebut,
+                                                @RequestParam("dateFin") LocalDate dateFin) {
+        return maintenanceService.rechercherFinEntre(dateDebut, dateFin);
     }
 }

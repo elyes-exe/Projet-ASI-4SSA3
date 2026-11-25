@@ -1,5 +1,6 @@
 package tn.esprit.elyes_chaouch_4ssa3.entities;
 
+import com.fasterxml.jackson.annotation.JsonIgnore;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
@@ -15,6 +16,7 @@ import java.util.Set;
 @ToString
 @NoArgsConstructor
 public class Client {
+    @JsonIgnore
     @OneToMany(mappedBy = "client")
     private Set<Reservation> reservations;
     @Id

@@ -36,4 +36,14 @@ public class AgenceController {
     public List<Agence> getAllAgences() {
         return agenceService.getAllAgences();
     }
+
+    @GetMapping("/recherche/par-ville")
+    public List<Agence> rechercherParVille(@RequestParam("ville") String ville) {
+        return agenceService.rechercherParVille(ville);
+    }
+
+    @GetMapping("/recherche/nom-termine-par")
+    public List<Agence> rechercherNomSeTerminantPar(@RequestParam("suffixe") String suffixe) {
+        return agenceService.rechercherNomSeTerminantPar(suffixe);
+    }
 }

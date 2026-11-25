@@ -4,6 +4,7 @@ import lombok.AllArgsConstructor;
 import org.springframework.web.bind.annotation.*;
 import tn.esprit.elyes_chaouch_4ssa3.entities.Reservation;
 import tn.esprit.elyes_chaouch_4ssa3.services.interfaces.IReservationService;
+import java.time.LocalDate;
 import java.util.List;
 
 @AllArgsConstructor
@@ -35,5 +36,15 @@ public class ReservationController {
     @GetMapping("/getAll")
     public List<Reservation> getAllReservations() {
         return reservationService.getAllReservations();
+    }
+
+    @GetMapping("/recherche/debut-apres")
+    public List<Reservation> rechercherDebutApres(@RequestParam("date") LocalDate date) {
+        return reservationService.rechercherDebutApres(date);
+    }
+
+    @GetMapping("/recherche/fin-avant")
+    public List<Reservation> rechercherFinAvant(@RequestParam("date") LocalDate date) {
+        return reservationService.rechercherFinAvant(date);
     }
 }
